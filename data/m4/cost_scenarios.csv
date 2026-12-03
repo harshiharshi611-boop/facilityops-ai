@@ -1,0 +1,13 @@
+scenario_id,scenario_type,facility_id,category,vendor_name,contract_id,invoice_id,period_start,est_waste_rs,details
+1,budget_overrun,1,Maintenance,,,,2026-09-01,47992.96,"spent Rs 2,87,893 against a budget of Rs 2,39,900"
+2,budget_overrun,2,Security Operations,,,,2026-08-01,39058.31,"spent Rs 3,18,058 against a budget of Rs 2,79,000"
+3,budget_overrun,2,Energy,,,,2026-10-01,95091.01,"spent Rs 6,23,491 against a budget of Rs 5,28,400"
+4,duplicate_invoice,1,Maintenance,PowerGrid Electricals,3.0,23.0,2026-08-01,42000.0,same invoice paid twice
+5,duplicate_invoice,1,Administrative,CleanPro Facilities,6.0,63.0,2026-10-01,72000.0,same invoice paid twice
+6,duplicate_invoice,2,Security Operations,SafeGuard Security,13.0,46.0,2026-09-01,147000.0,same invoice paid twice
+7,rate_above_contract,1,Security Operations,SafeGuard Security,4.0,55.0,2026-10-01,32500.0,billed Rs 265/h against an agreed Rs 200/h
+8,rate_above_contract,2,Administrative,CleanPro Facilities,15.0,13.0,2026-08-01,24600.0,billed Rs 241/h against an agreed Rs 200/h
+9,rate_above_contract,2,Maintenance,CoolAir HVAC Services,9.0,42.0,2026-09-01,47800.0,billed Rs 1139/h against an agreed Rs 900/h
+10,underused_contract,1,Maintenance,LiftTech Elevators,2.0,,2026-08-01,67870.0,Elevator service: only about half of the paid hours were used
+11,underused_contract,1,Administrative,GreenScape Gardens,7.0,,2026-08-01,37020.0,Landscaping: only about half of the paid hours were used
+12,underused_contract,2,Administrative,FreshLinen Laundry,16.0,,2026-08-01,132025.0,Laundry and linen: only about half of the paid hours were used

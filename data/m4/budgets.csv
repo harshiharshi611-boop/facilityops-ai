@@ -1,0 +1,25 @@
+budget_id,facility_id,category,budget_month,budget_amount
+1,1,Administrative,2026-08-01,212800.0
+2,1,Administrative,2026-09-01,212100.0
+3,1,Administrative,2026-10-01,283900.0
+4,1,Energy,2026-08-01,434300.0
+5,1,Energy,2026-09-01,430800.0
+6,1,Energy,2026-10-01,411900.0
+7,1,Maintenance,2026-08-01,338900.0
+8,1,Maintenance,2026-09-01,239900.0
+9,1,Maintenance,2026-10-01,313100.0
+10,1,Security Operations,2026-08-01,207300.0
+11,1,Security Operations,2026-09-01,204200.0
+12,1,Security Operations,2026-10-01,222800.0
+13,2,Administrative,2026-08-01,368400.0
+14,2,Administrative,2026-09-01,342100.0
+15,2,Administrative,2026-10-01,315300.0
+16,2,Energy,2026-08-01,717600.0
+17,2,Energy,2026-09-01,669900.0
+18,2,Energy,2026-10-01,528400.0
+19,2,Maintenance,2026-08-01,511800.0
+20,2,Maintenance,2026-09-01,541800.0
+21,2,Maintenance,2026-10-01,432900.0
+22,2,Security Operations,2026-08-01,279000.0
+23,2,Security Operations,2026-09-01,467600.0
+24,2,Security Operations,2026-10-01,309100.0

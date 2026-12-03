@@ -1,0 +1,68 @@
+invoice_id,facility_id,contract_id,vendor_name,category,service,invoice_date,invoice_month,invoice_type,hours_used,hours_billed,contracted_hours,rate_per_hour,amount
+1,1,2,LiftTech Elevators,Maintenance,Elevator service,2026-08-22,2026-08-01,Emergency,7.4,7.4,0,2750.0,20350.0
+2,2,10,AquaFlow Plumbing,Maintenance,Medical gas and plumbing,2026-08-24,2026-08-01,Emergency,8.0,8.0,0,2500.0,20000.0
+3,1,4,SafeGuard Security,Security Operations,Guard staffing,2026-08-29,2026-08-01,Recurring,474.4,500,500,200.0,100000.0
+4,1,6,CleanPro Facilities,Administrative,Housekeeping,2026-08-29,2026-08-01,Recurring,365.1,400,400,180.0,72000.0
+5,1,7,GreenScape Gardens,Administrative,Landscaping,2026-08-29,2026-08-01,Recurring,32.5,80,80,300.0,24000.0
+6,2,10,AquaFlow Plumbing,Maintenance,Medical gas and plumbing,2026-08-29,2026-08-01,Recurring,56.4,60,60,1000.0,60000.0
+7,2,11,LiftTech Elevators,Maintenance,Elevator service,2026-08-29,2026-08-01,Recurring,37.6,40,40,1150.0,46000.0
+8,2,16,FreshLinen Laundry,Administrative,Laundry and linen,2026-08-29,2026-08-01,Recurring,125.9,300,300,250.0,75000.0
+9,1,1,CoolAir HVAC Services,Maintenance,HVAC maintenance,2026-08-30,2026-08-01,Recurring,113.1,120,120,850.0,102000.0
+10,1,3,PowerGrid Electricals,Maintenance,Electrical maintenance,2026-08-30,2026-08-01,Recurring,53.8,60,60,700.0,42000.0
+11,2,12,PowerGrid Electricals,Maintenance,Electrical maintenance,2026-08-30,2026-08-01,Recurring,17.4,20,20,700.0,14000.0
+12,2,14,CCTV Care Systems,Security Operations,CCTV monitoring,2026-08-30,2026-08-01,Recurring,146.7,160,160,350.0,56000.0
+13,2,15,CleanPro Facilities,Administrative,Housekeeping and sanitation,2026-08-30,2026-08-01,Recurring,577.0,600,600,241.0,144600.0
+14,2,18,OfficeServe Staffing,Administrative,Facility administration staff,2026-08-30,2026-08-01,Recurring,37.9,40,40,350.0,14000.0
+15,1,2,LiftTech Elevators,Maintenance,Elevator service,2026-08-31,2026-08-01,Recurring,21.8,40,40,1100.0,44000.0
+16,1,5,CCTV Care Systems,Security Operations,CCTV monitoring,2026-08-31,2026-08-01,Recurring,92.8,100,100,350.0,35000.0
+17,1,8,OfficeServe Staffing,Administrative,Facility administration staff,2026-08-31,2026-08-01,Recurring,134.6,150,150,300.0,45000.0
+18,2,9,CoolAir HVAC Services,Maintenance,HVAC maintenance,2026-08-31,2026-08-01,Recurring,179.3,200,200,900.0,180000.0
+19,2,10,AquaFlow Plumbing,Maintenance,Medical gas and plumbing,2026-08-31,2026-08-01,Emergency,9.7,9.7,0,2500.0,24250.0
+20,2,13,SafeGuard Security,Security Operations,Guard staffing,2026-08-31,2026-08-01,Recurring,643.3,700,700,210.0,147000.0
+21,2,17,GreenScape Gardens,Administrative,Landscaping,2026-08-31,2026-08-01,Recurring,57.5,60,60,300.0,18000.0
+22,2,9,CoolAir HVAC Services,Maintenance,HVAC maintenance,2026-09-02,2026-09-01,Emergency,7.9,7.9,0,2250.0,17775.0
+23,1,3,PowerGrid Electricals,Maintenance,Electrical maintenance,2026-09-04,2026-08-01,Recurring,53.8,60,60,700.0,42000.0
+24,2,12,PowerGrid Electricals,Maintenance,Electrical maintenance,2026-09-11,2026-09-01,Emergency,9.8,9.8,0,1750.0,17150.0
+25,1,1,CoolAir HVAC Services,Maintenance,HVAC maintenance,2026-09-14,2026-09-01,Emergency,5.7,5.7,0,2125.0,12112.5
+26,1,1,CoolAir HVAC Services,Maintenance,HVAC maintenance,2026-09-24,2026-09-01,Emergency,3.6,3.6,0,2125.0,7650.0
+27,1,2,LiftTech Elevators,Maintenance,Elevator service,2026-09-28,2026-09-01,Recurring,20.4,40,40,1100.0,44000.0
+28,1,5,CCTV Care Systems,Security Operations,CCTV monitoring,2026-09-28,2026-09-01,Recurring,90.3,100,100,350.0,35000.0
+29,1,7,GreenScape Gardens,Administrative,Landscaping,2026-09-28,2026-09-01,Recurring,40.5,80,80,300.0,24000.0
+30,1,8,OfficeServe Staffing,Administrative,Facility administration staff,2026-09-28,2026-09-01,Recurring,143.2,150,150,300.0,45000.0
+31,2,10,AquaFlow Plumbing,Maintenance,Medical gas and plumbing,2026-09-28,2026-09-01,Recurring,56.1,60,60,1000.0,60000.0
+32,2,16,FreshLinen Laundry,Administrative,Laundry and linen,2026-09-28,2026-09-01,Recurring,117.0,300,300,250.0,75000.0
+33,1,1,CoolAir HVAC Services,Maintenance,HVAC maintenance,2026-09-29,2026-09-01,Recurring,115.2,120,120,850.0,102000.0
+34,1,3,PowerGrid Electricals,Maintenance,Electrical maintenance,2026-09-29,2026-09-01,Recurring,57.7,60,60,700.0,42000.0
+35,1,6,CleanPro Facilities,Administrative,Housekeeping,2026-09-29,2026-09-01,Recurring,366.4,400,400,180.0,72000.0
+36,2,12,PowerGrid Electricals,Maintenance,Electrical maintenance,2026-09-29,2026-09-01,Recurring,18.3,20,20,700.0,14000.0
+37,2,14,CCTV Care Systems,Security Operations,CCTV monitoring,2026-09-29,2026-09-01,Recurring,149.8,160,160,350.0,56000.0
+38,2,15,CleanPro Facilities,Administrative,Housekeeping and sanitation,2026-09-29,2026-09-01,Recurring,578.6,600,600,200.0,120000.0
+39,2,17,GreenScape Gardens,Administrative,Landscaping,2026-09-29,2026-09-01,Recurring,56.2,60,60,300.0,18000.0
+40,2,18,OfficeServe Staffing,Administrative,Facility administration staff,2026-09-29,2026-09-01,Recurring,36.1,40,40,350.0,14000.0
+41,1,4,SafeGuard Security,Security Operations,Guard staffing,2026-09-30,2026-09-01,Recurring,447.8,500,500,200.0,100000.0
+42,2,9,CoolAir HVAC Services,Maintenance,HVAC maintenance,2026-09-30,2026-09-01,Recurring,191.2,200,200,1139.0,227800.0
+43,2,11,LiftTech Elevators,Maintenance,Elevator service,2026-09-30,2026-09-01,Recurring,37.3,40,40,1150.0,46000.0
+44,2,13,SafeGuard Security,Security Operations,Guard staffing,2026-09-30,2026-09-01,Recurring,626.8,700,700,210.0,147000.0
+45,1,2,LiftTech Elevators,Maintenance,Elevator service,2026-10-04,2026-10-01,Emergency,6.5,6.5,0,2750.0,17875.0
+46,2,13,SafeGuard Security,Security Operations,Guard staffing,2026-10-04,2026-09-01,Recurring,626.8,700,700,210.0,147000.0
+47,2,12,PowerGrid Electricals,Maintenance,Electrical maintenance,2026-10-11,2026-10-01,Emergency,4.9,4.9,0,1750.0,8575.0
+48,1,1,CoolAir HVAC Services,Maintenance,HVAC maintenance,2026-10-24,2026-10-01,Emergency,7.9,7.9,0,2125.0,16787.5
+49,1,2,LiftTech Elevators,Maintenance,Elevator service,2026-10-27,2026-10-01,Recurring,16.1,40,40,1100.0,44000.0
+50,2,9,CoolAir HVAC Services,Maintenance,HVAC maintenance,2026-10-27,2026-10-01,Recurring,190.3,200,200,900.0,180000.0
+51,2,11,LiftTech Elevators,Maintenance,Elevator service,2026-10-27,2026-10-01,Recurring,37.7,40,40,1150.0,46000.0
+52,2,13,SafeGuard Security,Security Operations,Guard staffing,2026-10-27,2026-10-01,Recurring,678.1,700,700,210.0,147000.0
+53,2,15,CleanPro Facilities,Administrative,Housekeeping and sanitation,2026-10-27,2026-10-01,Recurring,553.4,600,600,200.0,120000.0
+54,1,3,PowerGrid Electricals,Maintenance,Electrical maintenance,2026-10-28,2026-10-01,Recurring,56.0,60,60,700.0,42000.0
+55,1,4,SafeGuard Security,Security Operations,Guard staffing,2026-10-28,2026-10-01,Recurring,445.8,500,500,265.0,132500.0
+56,1,5,CCTV Care Systems,Security Operations,CCTV monitoring,2026-10-28,2026-10-01,Recurring,97.9,100,100,350.0,35000.0
+57,1,6,CleanPro Facilities,Administrative,Housekeeping,2026-10-28,2026-10-01,Recurring,377.8,400,400,180.0,72000.0
+58,1,7,GreenScape Gardens,Administrative,Landscaping,2026-10-28,2026-10-01,Recurring,43.6,80,80,300.0,24000.0
+59,2,12,PowerGrid Electricals,Maintenance,Electrical maintenance,2026-10-28,2026-10-01,Recurring,18.1,20,20,700.0,14000.0
+60,2,14,CCTV Care Systems,Security Operations,CCTV monitoring,2026-10-28,2026-10-01,Recurring,153.4,160,160,350.0,56000.0
+61,2,17,GreenScape Gardens,Administrative,Landscaping,2026-10-28,2026-10-01,Recurring,57.3,60,60,300.0,18000.0
+62,1,1,CoolAir HVAC Services,Maintenance,HVAC maintenance,2026-10-29,2026-10-01,Recurring,116.1,120,120,850.0,102000.0
+63,1,6,CleanPro Facilities,Administrative,Housekeeping,2026-10-29,2026-10-01,Recurring,377.8,400,400,180.0,72000.0
+64,1,8,OfficeServe Staffing,Administrative,Facility administration staff,2026-10-29,2026-10-01,Recurring,138.8,150,150,300.0,45000.0
+65,2,10,AquaFlow Plumbing,Maintenance,Medical gas and plumbing,2026-10-29,2026-10-01,Recurring,57.9,60,60,1000.0,60000.0
+66,2,16,FreshLinen Laundry,Administrative,Laundry and linen,2026-10-29,2026-10-01,Recurring,129.0,300,300,250.0,75000.0
+67,2,18,OfficeServe Staffing,Administrative,Facility administration staff,2026-10-29,2026-10-01,Recurring,36.6,40,40,350.0,14000.0

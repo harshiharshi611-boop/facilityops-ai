@@ -1,0 +1,19 @@
+contract_id,facility_id,vendor_name,category,service,contracted_hours_per_month,contract_rate_per_hour
+1,1,CoolAir HVAC Services,Maintenance,HVAC maintenance,120,850
+2,1,LiftTech Elevators,Maintenance,Elevator service,40,1100
+3,1,PowerGrid Electricals,Maintenance,Electrical maintenance,60,700
+4,1,SafeGuard Security,Security Operations,Guard staffing,500,200
+5,1,CCTV Care Systems,Security Operations,CCTV monitoring,100,350
+6,1,CleanPro Facilities,Administrative,Housekeeping,400,180
+7,1,GreenScape Gardens,Administrative,Landscaping,80,300
+8,1,OfficeServe Staffing,Administrative,Facility administration staff,150,300
+9,2,CoolAir HVAC Services,Maintenance,HVAC maintenance,200,900
+10,2,AquaFlow Plumbing,Maintenance,Medical gas and plumbing,60,1000
+11,2,LiftTech Elevators,Maintenance,Elevator service,40,1150
+12,2,PowerGrid Electricals,Maintenance,Electrical maintenance,20,700
+13,2,SafeGuard Security,Security Operations,Guard staffing,700,210
+14,2,CCTV Care Systems,Security Operations,CCTV monitoring,160,350
+15,2,CleanPro Facilities,Administrative,Housekeeping and sanitation,600,200
+16,2,FreshLinen Laundry,Administrative,Laundry and linen,300,250
+17,2,GreenScape Gardens,Administrative,Landscaping,60,300
+18,2,OfficeServe Staffing,Administrative,Facility administration staff,40,350
