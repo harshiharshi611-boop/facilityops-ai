@@ -199,7 +199,7 @@ def collect_events(engine, rep, energy_items):
             ev.append((r.facility_id, pd.Timestamp(r.start_time).normalize(), "Occupancy", f"{r.severity} overcrowding in {r.zone}"))
     if rep is not None:
         tot = rep.groupby(["facility_id", "report_date"]).amount.sum().reset_index()
-        tot["weekend"] = tot.report_date.dt.dayofweek >= 5
+        tot["weekend"] = tot.report_date.dt.day_of_week >= 5
         for (fid, wk), g in tot.groupby(["facility_id", "weekend"]):
             med = g.amount.median()
             mad = (g.amount - med).abs().median() or 1.0
@@ -346,7 +346,7 @@ def main():
     for fid in FAC:
         print(f" {FAC[fid]}")
         for r in rec[rec.facility_id == fid].head(5).itertuples():
-            amt = f" | {cost_mod.inr(r.amount_rs)}" if pd.notna(r.amount_rs) else ""
+            amt = f" | {cost_mod.inr(r.amount_rs)}" if pd.notna(r.amount_rs) and r.amount_rs > 0 else ""
             print(f"   {r.rank}. [{r.severity}] ({r.source_agent}) {r.title}{amt}")
     print("\nSaved: facility_health, facility_health_detail, intel_insights, intel_forecasts, intel_recommendations. Next: orchestrator.py")
 
