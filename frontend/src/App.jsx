@@ -27,6 +27,12 @@ const SECURITY_TABS = [
   { to: "/security/visitors", label: "Visitors & Accuracy" },
 ];
 
+const EXECUTIVE_TABS = [
+  { to: "/executive", label: "Facility Health", end: true },
+  { to: "/executive/cost", label: "Cost & Savings" },
+  { to: "/executive/alerts", label: "Alerts & Actions" },
+];
+
 // One entry per module (the pill at the top) with its three tabs.
 const SECTIONS = {
   energy: { label: "Energy", to: "/", tabs: ENERGY_TABS,
@@ -37,12 +43,15 @@ const SECTIONS = {
     title: "Occupancy Intelligence Dashboard", milestone: "Milestone 3" },
   security: { label: "Security", to: "/security", tabs: SECURITY_TABS,
     title: "Security Intelligence Dashboard", milestone: "Milestone 3" },
+  executive: { label: "Executive", to: "/executive", tabs: EXECUTIVE_TABS,
+    title: "Executive Intelligence Dashboard", milestone: "Milestone 4" },
 };
 
 function sectionFor(pathname) {
   if (pathname.startsWith("/maintenance")) return "maintenance";
   if (pathname.startsWith("/occupancy")) return "occupancy";
   if (pathname.startsWith("/security")) return "security";
+  if (pathname.startsWith("/executive")) return "executive";
   return "energy";
 }
 

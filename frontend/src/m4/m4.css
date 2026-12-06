@@ -1,0 +1,10 @@
+/* m4.css - extra badge colours for the Executive pages (the base styles are in m3.css) */
+.m3-st-excellent, .m3-st-good, .m3-st-within-budget, .m3-st-ok, .m3-st-resolved, .m3-st-acknowledged { background: var(--m3-teal); }
+.m3-st-warning, .m3-st-slightly-over, .m3-st-billed-above-rate, .m3-st-duplicate-invoice, .m3-st-escalated { background: #e07a2f; }
+.m3-st-critical, .m3-st-over-budget { background: var(--m3-red); }
+.m3-st-open { background: var(--m3-navy); }
+.m3-st-not-available { background: #8aa0b5; }
+a.m3-btn { text-decoration: none; display: inline-block; }
+.m3-btn[disabled] { opacity: .5; cursor: wait; }
+.m3-actions { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+.m3-bigscore { font-family: Cambria, Georgia, serif; font-size: 44px; font-weight: 700; color: var(--m3-navy); }

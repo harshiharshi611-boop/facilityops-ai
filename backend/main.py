@@ -26,7 +26,8 @@ app.add_middleware(
 app.include_router(maintenance_router)
 app.include_router(occupancy_router)
 app.include_router(security_router)
-
+from executive_api import router as executive_router
+app.include_router(executive_router)
 def clean(obj):
     """Convert numpy, pandas and Decimal values into plain JSON types."""
     def default(o):

@@ -11,9 +11,12 @@ import WorkOrdersPage from "./pages/maintenance/WorkOrdersPage";
 import UtilizationPage from "./pages/occupancy/UtilizationPage";
 import ForecastPage from "./pages/occupancy/ForecastPage";
 import IncidentsPage from "./pages/occupancy/IncidentsPage";
-import SecurityOverviewPage from "./pages/Security/SecurityOverviewPage";
-import AlertsPage from "./pages/Security/AlertsPage";
-import VisitorsPage from "./pages/Security/VisitorsPage";
+import SecurityOverviewPage from "./pages/security/SecurityOverviewPage";
+import AlertsPage from "./pages/security/AlertsPage";
+import VisitorsPage from "./pages/security/VisitorsPage";
+import FacilityHealthPage from "./pages/executive/FacilityHealthPage";
+import CostSavingsPage from "./pages/executive/CostSavingsPage";
+import AlertsActionsPage from "./pages/executive/AlertsActionspage";
 import "./index.css";
 
 createRoot(document.getElementById("root")).render(
@@ -33,6 +36,9 @@ createRoot(document.getElementById("root")).render(
           <Route path="security" element={<SecurityOverviewPage />} />
           <Route path="security/alerts" element={<AlertsPage />} />
           <Route path="security/visitors" element={<VisitorsPage />} />
+          <Route path="executive" element={<FacilityHealthPage />} />
+          <Route path="executive/cost" element={<CostSavingsPage />} />
+          <Route path="executive/alerts" element={<AlertsActionsPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
