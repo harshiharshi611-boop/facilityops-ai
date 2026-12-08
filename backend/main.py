@@ -1,12 +1,16 @@
 import json
+import os
 from decimal import Decimal
 from typing import Optional
 
 import numpy as np
 import pandas as pd
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
+
+load_dotenv()                      # reads backend/.env when running on your laptop; in Docker the values come from the container settings
 
 import analytics
 import anomaly
@@ -14,20 +18,26 @@ from agent import run_energy_agent
 from maintenance_api import router as maintenance_router
 from occupancy_api import router as occupancy_router
 from security_api import router as security_router
+from executive_api import router as executive_router
 
-app = FastAPI(title="FacilityOps AI API", version="2.0")
+app = FastAPI(title="FacilityOps AI API", version="4.0")
+
+# Which web addresses may call this API. Laptop default = the Vite dev server.
+# On a server, set ALLOWED_ORIGINS=http://YOUR-SERVER:8080 (comma separated for several).
+ALLOWED_ORIGINS = [o.strip() for o in
+                   os.getenv("ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip()]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 app.include_router(maintenance_router)
 app.include_router(occupancy_router)
 app.include_router(security_router)
-from executive_api import router as executive_router
 app.include_router(executive_router)
+
 def clean(obj):
     """Convert numpy, pandas and Decimal values into plain JSON types."""
     def default(o):
@@ -53,6 +63,16 @@ def check_facility(facility_id):
 @app.get("/")
 def home():
     return {"message": "FacilityOps API running", "docs": "/docs"}
+
+
+@app.get("/health")
+def health():
+    """Used by Docker and the cloud to know the API is alive and can reach the database."""
+    try:
+        pd.read_sql(text("SELECT 1 AS ok"), analytics.engine)
+    except Exception:
+        raise HTTPException(status_code=503, detail="database not reachable")
+    return {"status": "ok", "database": "ok"}
 
 
 @app.get("/facilities")

@@ -7,3 +7,5 @@ frontend/dist/
 *.pyc
 "@ | Set-Content .gitignore
 backend/models/
+.env
+.env.production
