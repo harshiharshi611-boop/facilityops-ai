@@ -1,102 +1,107 @@
-// CostSavingsPage.jsx - Executive tab 2: spend, budgets, savings opportunities, vendors, ROI (Milestone 4)
+// AlertsActionsPage.jsx - Executive tab 3: all alerts, tickets, escalations and notifications (Milestone 4)
 import React, { useState } from "react";
 import { useOutletContext } from "react-router-dom";
-import { exApi, inr, pretty } from "../../m4/m4api.js";
+import { exApi, inr } from "../../m4/m4api.js";
 import { useApi } from "../../m3/m3hooks.js";
-import { Async, BarList, DataTable, KpiCard, LineChart, Panel, SeverityBadge, StatusBadge } from "../../m3/m3components.jsx";
+import { Async, DataTable, KpiCard, Panel, SeverityBadge, StatusBadge } from "../../m3/m3components.jsx";
 import M4Page from "../../m4/M4Page.jsx";
 
-const KINDS = [["", "All"], ["recoverable", "Claim back"], ["waste", "Unused hours"], ["overspend", "Over budget"], ["estimate", "Estimates"], ["qualitative", "Not priced"]];
-
-export default function CostSavingsPage() {
+export default function AlertsActionsPage() {
   const { facilityId } = useOutletContext();
-  const [kind, setKind] = useState("");
-  const summary = useApi(() => exApi.costSummary(facilityId), [facilityId]);
-  const daily = useApi(() => exApi.costDaily(facilityId), [facilityId]);
-  const budget = useApi(() => exApi.costBudget(facilityId), [facilityId]);
-  const opps = useApi(() => exApi.costOpps(facilityId, kind), [facilityId, kind]);
-  const vendors = useApi(() => exApi.costVendors(facilityId), [facilityId]);
+  const [severity, setSeverity] = useState("");
+  const [status, setStatus] = useState("");
+  const [reload, setReload] = useState(0);
+  const [busy, setBusy] = useState(null);
+  const [error, setError] = useState(null);
+
+  const summary = useApi(() => exApi.alertsSummary(facilityId), [facilityId, reload]);
+  const alerts = useApi(() => exApi.alerts(facilityId, severity, status), [facilityId, severity, status, reload]);
+  const tickets = useApi(() => exApi.tickets(facilityId), [facilityId, reload]);
+  const esc = useApi(() => exApi.escalations(facilityId), [facilityId, reload]);
+  const ops = useApi(() => exApi.operations(), [reload]);
+
+  const act = async (id, action) => {
+    setBusy(id); setError(null);
+    try { await exApi.act(id, action); setReload((n) => n + 1); }
+    catch (e) { setError(e.message); }
+    finally { setBusy(null); }
+  };
 
   return (
     <M4Page>
       <Async state={summary}>
         {(s) => (
           <div className="m3-kpis">
-            <KpiCard label="Total spend, 90 days" value={inr(s.summary.total_cost)} sub={`${inr(s.summary.cost_per_day)} per day`} tone="navy" />
-            <KpiCard label="Against budget" value={`${s.summary.variance_pct > 0 ? "+" : ""}${s.summary.variance_pct}%`} sub="whole period" tone={s.summary.variance_pct > 0 ? "red" : "teal"} />
-            <KpiCard label="Measured savings" value={inr(s.savings.measured)} sub="claim back + unused hours" tone="teal" />
-            <KpiCard label="Estimated savings" value={inr(s.savings.estimate)} sub="not measured" tone="amber" />
-            <KpiCard label="ROI, both facilities" value={s.roi ? `${s.roi.roi_pct}%` : "-"} sub={s.roi ? `payback ${s.roi.payback_months} months (assumed cost)` : ""} tone="navy" />
+            <KpiCard label="Open alerts" value={s.open} sub={`${s.open_critical} critical, ${s.open_high} high`} tone="amber" />
+            <KpiCard label="Escalated" value={s.escalated} sub="not acknowledged in time" tone="red" />
+            <KpiCard label="Open tickets" value={s.tickets_open} sub="Critical and High alerts" tone="navy" />
+            <KpiCard label="Acknowledged / resolved" value={`${s.acknowledged} / ${s.resolved}`} sub={`of ${s.total} alerts`} tone="teal" />
+            <KpiCard label="Notifications" value={ops.data && ops.data.mode ? ops.data.mode : "-"} sub="simulate = nothing is sent" tone="navy" />
           </div>
         )}
       </Async>
 
-      <Panel title="Where the money goes" note="Share of total spend by category.">
-        <Async state={summary}>
-          {(s) => <BarList max={Math.max(...s.categories.map((c) => c.amount))} unit="" items={s.categories.map((c) => ({
-            label: c.category, value: c.amount, text: `${inr(c.amount)} (${c.share_pct}%)` }))} />}
-        </Async>
-      </Panel>
-
-      <Panel title="Daily cost" note="All categories together, 90 days.">
-        <Async state={daily}>
-          {(rows) => {
-            const ticks = rows.map((r, i) => ({ i, label: r.report_date.slice(5) })).filter((t) => t.i % 15 === 0);
-            return <LineChart xTicks={ticks} height={180} series={[{ name: "Daily cost (Rs)", color: "var(--m3-teal)", values: rows.map((r) => r.amount) }]} />;
-          }}
-        </Async>
-      </Panel>
-
-      <Panel title="Savings opportunities" note="Found by the Cost Optimization Agent. Measured = from invoices. Estimate = based on an assumption or another agent."
-        right={<select value={kind} onChange={(e) => setKind(e.target.value)}>{KINDS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>}>
-        <Async state={opps}>
-          {(list) => list.length === 0 ? <div className="m3-empty">Nothing in this group.</div> : (
-            <div className="m3-alerts">{list.map((o) => (
-              <div className="m3-alert" key={o.opportunity_id}>
-                <div className="m3-alert-top"><SeverityBadge severity={o.priority} /><b>{pretty(o.opportunity_type)}</b>
-                  {o.amount_rs > 0 ? ` | ${inr(o.amount_rs)}` : ""} <span className="m3-alert-meta"> ({o.confidence})</span></div>
-                <div>{o.description}</div>
-                <div className="m3-alert-action">Action: {o.recommended_action}</div>
+      <Panel title="Alerts from all agents" note="Acknowledging an alert stops its escalation. Escalation times: Critical 1 h and 4 h, High 8 h and 24 h, Medium 72 h."
+        right={<span>
+          <select value={severity} onChange={(e) => setSeverity(e.target.value)}>
+            <option value="">All severities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option><option>Info</option></select>{" "}
+          <select value={status} onChange={(e) => setStatus(e.target.value)}>
+            <option value="">All statuses</option><option>open</option><option>escalated</option><option>acknowledged</option><option>resolved</option></select></span>}>
+        {error ? <div className="m3-error">Could not update the alert: {error}</div> : null}
+        <Async state={alerts}>
+          {(list) => list.length === 0 ? <div className="m3-empty">No alerts match.</div> : (
+            <div className="m3-alerts">{list.map((a) => (
+              <div className="m3-alert" key={a.alert_id}>
+                <div className="m3-alert-top"><SeverityBadge severity={a.severity} /><StatusBadge status={a.status} /><b>#{a.alert_id} {a.title}</b></div>
+                <div>{a.message}</div>
+                <div className="m3-alert-action">Action: {a.recommended_action}</div>
+                <div className="m3-alert-meta">From: {a.source_agent} | To: {a.escalate_to}{a.escalation_level > 0 ? ` | escalation level ${a.escalation_level}` : ""}
+                  {a.ticket_id ? ` | ticket ${a.ticket_id}` : ""}{a.amount_rs > 0 ? ` | ${inr(a.amount_rs)}` : ""}</div>
+                {a.status === "open" || a.status === "escalated" ? (
+                  <div className="m3-actions">
+                    <button className="m3-btn" disabled={busy === a.alert_id} onClick={() => act(a.alert_id, "acknowledge")}>Acknowledge</button>
+                    <button className="m3-btn" disabled={busy === a.alert_id} onClick={() => act(a.alert_id, "resolve")}>Resolve</button>
+                  </div>) : null}
               </div>))}</div>
           )}
         </Async>
       </Panel>
 
-      <Panel title="Budget compliance" note="Over budget = more than 10% above the monthly budget.">
-        <Async state={budget}>
+      <Panel title="Tickets" note="Created automatically for Critical and High alerts, with a due time (Critical 4 h, High 24 h).">
+        <Async state={tickets}>
           {(rows) => (
-            <DataTable rows={rows} columns={[
-              { key: "category", label: "Category" }, { key: "budget_month", label: "Month", render: (r) => r.budget_month.slice(0, 7) },
-              { key: "budget_amount", label: "Budget", render: (r) => inr(r.budget_amount) }, { key: "actual", label: "Actual", render: (r) => inr(r.actual) },
-              { key: "variance_pct", label: "Variance %" }, { key: "status", label: "Status", render: (r) => <StatusBadge status={r.status} /> }]} />
+            <DataTable rows={rows} empty="No tickets yet." columns={[
+              { key: "ticket_id", label: "Ticket" }, { key: "ticket_type", label: "Type" },
+              { key: "priority", label: "Priority", render: (r) => <SeverityBadge severity={r.priority} /> },
+              { key: "title", label: "About" }, { key: "assigned_team", label: "Team" }, { key: "due_at", label: "Due" }, { key: "status", label: "Status" }]} />
           )}
         </Async>
       </Panel>
 
-      <Panel title="Vendor contracts" note="Hours used against hours paid, and billing checks.">
-        <Async state={vendors}>
+      <Panel title="Escalations">
+        <Async state={esc}>
           {(rows) => (
-            <DataTable rows={rows} columns={[
-              { key: "vendor_name", label: "Vendor" }, { key: "service", label: "Service" },
-              { key: "hours", label: "Used / paid hours", render: (r) => `${r.avg_hours_used} / ${r.contracted_hours_per_month}` },
-              { key: "utilization_pct", label: "Used %" }, { key: "agreed_rate", label: "Agreed Rs/h" },
-              { key: "total_paid", label: "Paid", render: (r) => inr(r.total_paid) },
-              { key: "status", label: "Status", render: (r) => <StatusBadge status={r.status} /> }]} />
+            <DataTable rows={rows} empty="No escalations yet." columns={[
+              { key: "escalated_at", label: "When" }, { key: "alert_id", label: "Alert" }, { key: "title", label: "About" },
+              { key: "level", label: "Level" }, { key: "to_role", label: "Sent to" }, { key: "reason", label: "Why" }]} />
           )}
         </Async>
       </Panel>
 
-      <Panel title="ROI (return on the platform)">
-        <Async state={summary}>
-          {(s) => s.roi ? (
-            <ul className="m3-honest">
-              <li>One-time money to claim back (duplicates and overcharges): {inr(s.roi.one_time_recovery_rs)}</li>
-              <li>Yearly saving if unused contract hours are cut: {inr(s.roi.yearly_run_rate_saving_rs)} (assumes the pattern continues for 12 months)</li>
-              <li>Measured first-year return: {inr(s.roi.measured_year1_rs)} for both facilities together</li>
-              <li>ROI {s.roi.roi_pct}% and payback {s.roi.payback_months} months, assuming a platform cost of {inr(s.platform_cost_assumption_rs)} per year. That cost is a placeholder, not a real figure.</li>
-              <li>Estimated savings are shown separately and are not in this return.</li>
-            </ul>
-          ) : <div className="m3-empty">No ROI yet. Run python cost.py</div>}
+      <Panel title="Orchestrator" note="The last time the platform ran all agents, combined alerts, and sent notifications.">
+        <Async state={ops}>
+          {(o) => !o.last_run ? <div className="m3-empty">The orchestrator has not run yet. Run: python orchestrator.py</div> : (
+            <>
+              <p className="m3-note">Last run {o.last_run.started_at} | mode {o.last_run.mode} | {o.last_run.steps_ok} steps ok, {o.last_run.steps_failed} failed |
+                {" "}{o.last_run.new_alerts} new alerts, {o.last_run.tickets_created} tickets, {o.last_run.escalations} escalations, {o.last_run.notifications} notifications</p>
+              <DataTable rows={o.steps} columns={[
+                { key: "step", label: "Step" }, { key: "status", label: "Result", render: (r) => <StatusBadge status={r.status === "ok" ? "OK" : r.status} /> },
+                { key: "seconds", label: "Seconds" }, { key: "detail", label: "Detail" }]} />
+              <h4>Notifications by channel</h4>
+              <DataTable rows={o.notifications} empty="None sent or recorded yet." columns={[
+                { key: "channel", label: "Channel" }, { key: "status", label: "Status" }, { key: "n", label: "Messages" }]} />
+            </>
+          )}
         </Async>
       </Panel>
     </M4Page>
